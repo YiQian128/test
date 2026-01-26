@@ -1,0 +1,50 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      enabled: true
+      charset: UTF-8
+      force: true
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://localhost:3306/fsrs_vocab?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&sessionVariables=time_zone='%2B00:00'"
+    username: root
+    password: ${DB_PASSWORD}
+
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 3000
+      connection-init-sql: "SET time_zone = '+00:00'"
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.zkx.fsrsvocab: info
+
+# === JWT（M2 必需）===
+app:
+  jwt:
+    issuer: fsrs-vocab
+    # 强烈建议你在系统环境变量设置 APP_JWT_SECRET（长度>=32）
+    secret: ${APP_JWT_SECRET:}
+    # v4.2 建议 token 过期 7 天
+    access-token-ttl: 7d
+
+  # === Swagger/OpenAPI（仅 dev 放开）===
+  swagger:
+    enabled: true
+
+  # === WebSocket（dev 默认仅允许 localhost；query token 仅 dev 打开）===
+  ws:
+    allowed-origin-patterns: "http://localhost:*,http://127.0.0.1:*"
+    allow-query-token: true

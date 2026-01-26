@@ -1,0 +1,8 @@
+spring:
+  profiles:
+    default: dev
+
+  # S1: DB DATETIME 语义=UTC；确保所有连接会话以 UTC 运行（不改变 JVM 默认时区）
+  datasource:
+    hikari:
+      connection-init-sql: "SET time_zone = '+00:00'"
